@@ -1,26 +1,34 @@
 # Deployment
 
-Target AWS architecture (see `../logical-snacking-goblet.md` plan for the full rationale):
+**Live:** https://plusminus.cloud on **Cloudflare Pages** (free plan). The dashboard is fully static:
+`dashboard.html` + `data.json` + `games/` + `insights.json`, so there is no server and no database at
+runtime. Every push to `main` redeploys it.
 
 ```
-data/*.xlsx ──(ingest job)──► RDS PostgreSQL ──(export job)──► data.json ─┐
-                                                                         ▼
-                                          S3 bucket  ◄── dashboard.html + data.json
-                                                                         │
-                                                                   CloudFront (OAC)
-                                                                         │
-                                                                     viewers
+GitHub (main) ──push──► Cloudflare Pages build: bash scripts/build_site.sh ──► site_dist/ ──► CDN ──► viewers
 ```
 
-* **RDS PostgreSQL** — new dedicated `db.t4g.micro`, `eu-central-1`, not publicly
-  accessible. Credentials live in **AWS Secrets Manager**; `db_client.py` reads them
-  when `DB_SECRET_ARN` is set (otherwise it uses the `DB_*` env vars from `.env`).
-* **Batch image** (`Dockerfile`) — one image, sub-commands `migrate | ingest | export | test`
-  (`docker-entrypoint.sh`). Pushed to **ECR**. Run it from your laptop over an SSM
-  port-forward to the DB, or as a one-off **ECS Fargate** task.
-* **Dashboard** — pure static: `dashboard.html` + `data.json` synced to **S3**, served
-  through **CloudFront**. No backend.
-* **Terraform** in [`infra/`](infra/) provisions all of the above (`terraform apply`).
+## How a deploy works
+
+* Cloudflare Pages project connected to `noamt6/Basketball-Analytics`, production branch `main`.
+  * Build command: `bash scripts/build_site.sh`
+  * Output directory: `site_dist`
+  * Env var: `SKIP_DEPENDENCY_INSTALL=1` (the build only copies files; no pip/npm install)
+  * Custom domains: `plusminus.cloud`, `www.plusminus.cloud` (DNS on Cloudflare; registrar Porkbun).
+* `scripts/build_site.sh` copies **only** the served files into `site_dist/` (so `data/`, `infra/`,
+  `scripts/` are never published), adds `dashboard.html` again as `index.html` (so `/` works without a
+  rewrite), checks every `games/` file arrived and the free-plan limits (20,000 files, 25 MiB each).
+* [`cloudflare/_headers`](cloudflare/_headers) sets Cache-Control: 5 min for the entry points, 1 h for
+  `games/<season>/index.json` + `player_logs.json`, 30 days for `games/<season>/g/<id>.json`. Pages joins a
+  header set by two matching rules, so the rules must not overlap.
+* Refreshing data is unchanged: rebuild `data.json` / `games/` locally (see CLAUDE.md), commit, push.
+
+Check after a deploy:
+```bash
+curl -sI https://plusminus.cloud/ | grep -i cache-control                 # max-age=300
+curl -sI https://plusminus.cloud/games/2025-2026/index.json | grep -i cache-control
+node scripts/qa_responsive_rtl.js site_dist/dashboard.html                 # 226/226 before pushing
+```
 
 ## Local dev (Docker)
 
@@ -40,44 +48,35 @@ Preview the dashboard (it now `fetch()`es `data.json`, so it must be served, not
 
 ```bash
 python -m http.server 8000        # from the project root; open http://localhost:8000/dashboard.html
+bash scripts/build_site.sh && python -m http.server -d site_dist 8000   # exactly what gets published
 ```
 
-## Cloud deploy sequence
+## Cloud journey: AWS (Aug–Dec 2026) → Cloudflare Pages
 
-1. `cd infra && terraform init && terraform apply`
-   → RDS, Secrets Manager secret, ECR repo, S3 bucket, CloudFront distribution.
-2. Build & push the batch image:
-   ```bash
-   aws ecr get-login-password --region eu-central-1 | docker login --username AWS --password-stdin <ecr-url>
-   docker build -t <ecr-url>:latest .
-   docker push <ecr-url>:latest
-   ```
-3. Point at RDS (laptop path): open an SSM tunnel to the DB, then
-   `DB_SECRET_ARN=<arn> AWS_REGION=eu-central-1 python db_client.py` (migrate) and
-   `... python ingest.py`. Or `aws ecs run-task ... --overrides '{"containerOverrides":[{"name":"app","command":["migrate"]}]}'` then `["ingest"]`.
-4. `DB_SECRET_ARN=<arn> python export_dashboard_data.py --out data.json`
-   (or `aws ecs run-task ... command=["export"]` and pull `data.json` from the task's output volume / S3).
-5. Publish the site:
-   ```bash
-   aws s3 cp dashboard.html s3://<bucket>/dashboard.html
-   aws s3 cp data.json      s3://<bucket>/data.json
-   aws cloudfront create-invalidation --distribution-id <id> --paths '/dashboard.html' '/data.json'
-   ```
-6. Open the CloudFront URL; confirm the dashboard renders and `data.json` returns 200.
+The platform was first designed, provisioned and run on **AWS** (`eu-central-1`), all as code in
+[`infra/`](infra/) (Terraform):
 
-## Notes / open items
+```
+data/*.xlsx ──► ingest (ECS Fargate task, image in ECR) ──► RDS PostgreSQL ──► export ──► data.json
+                                                                                     │
+       S3 (private, OAC) ◄── dashboard.html + data.json + games/ ◄───────────────────┘
+          │        ▲
+          │        └── Lambda bball-genai-insights (EventBridge, daily) ── Amazon Bedrock (Nova Lite) ──► insights.json
+          ▼
+   CloudFront (HTTPS, ACM cert, Israel-only geo restriction) ◄── Route 53 (plusminus.cloud) ◄── viewers
+```
 
-* `export_dashboard_data.py` reproduces the DB-derived fields via `metrics.py`. Three
-  things are **not** in the DB and come from `dashboard_supplement.json`: `team.rank`
-  (real league standings), player row display order, and `age_as_of`. Keep that file
-  current when a new season is added.
-* `efficiency` is now canonical (`metrics.efficiency_index`, subtracts turnovers) by
-  default. The committed `data.json` baseline predates that decision and still carries
-  the turnover-less value, so `python export_dashboard_data.py --check data.json` after
-  the first real ingest will report an `efficiency` diff on most players — expected;
-  the fresh export is the correct one. (`--no-efficiency-includes-tov` reproduces the
-  old value if you ever need to.)
-* Pin `requirements.txt` to exact versions (`pip freeze`) before the first image build
-  if you want byte-reproducible builds.
-* `dashboard.html` still needs `overflow-x: clip` (not `hidden`) on `html, body` — see
-  the note in the project README; `scripts/qa_responsive_rtl.js` guards it (186/186).
+* **Aug 2026:** RDS `db.t4g.micro` + Secrets Manager, ECR + ECS Fargate batch image, S3 + CloudFront (OAC),
+  CodeBuild for the image. Cost ≈ **$8.9/month**, almost all RDS.
+* **Sep 2026 (FinOps):** RDS and its secret were decommissioned (final snapshot kept). The data pipeline
+  runs against a local PostgreSQL instead, and the site only needs static files. Custom domain + Route 53 added.
+  Cost fell to ≈ **$0.9/month** (Route 53 zone, snapshot, ECR).
+* **Oct 2026:** serverless GenAI: a daily Lambda (ARM64) that reads `data.json`, asks Amazon Bedrock for a
+  Hebrew tactical summary and writes `insights.json` back to S3.
+* **Dec 2026:** the free-plan period ended. Hosting moved to **Cloudflare Pages** (free, no card), DNS moved
+  to Cloudflare, the site opened to all countries, and the AWS account was closed. The GenAI summary is
+  frozen at its last run (2026-12-07). Cost: **$0/month**.
+
+What stays in the repo as the record of the AWS build: `infra/` (Terraform, archived), `lambda/`
+(GenAI function), `Dockerfile` + `docker-entrypoint.sh` (batch image), `infra/legacy/publish_site.sh`
+(the S3 + CloudFront publish script). Restoring AWS = `terraform apply` + re-enabling those pieces.

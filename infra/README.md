@@ -1,3 +1,8 @@
+> **Archived (2026-12).** This AWS deployment was decommissioned when the site moved to Cloudflare Pages
+> and the AWS account was closed. The Terraform here is kept as the record of the AWS build; it no longer
+> matches live infrastructure. See [`../DEPLOY.md`](../DEPLOY.md) ("Cloud journey").
+> `legacy/publish_site.sh` is the old S3 + CloudFront publish script.
+
 # infra/ — Terraform for the AWS deployment
 
 Provisions, in `eu-central-1`:

@@ -1,6 +1,9 @@
 """
 bball-genai-insights -- daily serverless GenAI trends blurb for plusminus.cloud.
 
+ARCHIVED (2026-12): the AWS account was closed; the site now serves the last
+insights.json it wrote (2026-12-07) as a frozen file. Kept as the record of the build.
+
 Reads ``data.json`` straight from the site bucket (no DB, no VPC), pulls the
 salient impact rows (PIR / efficiency -- the dataset has no plus/minus), asks
 Bedrock (Claude Haiku 4.5 via the EU inference profile, Converse API) for a

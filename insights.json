@@ -1,300 +1,306 @@
 {
-  "generated_at": "2026-09-06T11:51:57+00:00",
-  "season": "2023-2024",
+  "generated_at": "2026-12-07T06:00:24+00:00",
+  "season": "2025-2026",
   "model": "eu.amazon.nova-lite-v1:0",
-  "summary_he": "בעונה הנוכחית, אלייז'ה סטיוארט מ-HEL מוביל את הטבלאות הן ב-PIR והן ביעילות, ומציג נתונים מרשימים עם 20.59 נקודות ו-497.0 יעילות בממוצע למשחק. בצמרת הטבלה, מכבי תל אביב ממשיכה להוביל עם 92.07 נקודות ומדד השפעה של 113.34 בממוצע למשחק, ומראה עקביות ויכולת תקיפה חזקה.",
+  "summary_he": "בעונה הנוכחית, העונה מלאה בשחקנים מצטיינים שמובילים את הטבלאות הסטטיסטיות, כאשר אוטיס פרייז'ר מאליצור נתניה מוביל ב-PIR ויעילות, בעוד ג'ארד הארפר מהפועל ירושלים מציג נתונים מרשימים ב-PIR אך מעט נחות ביעילות. בצמרת הטבלה, מכבי תל אביב ממשיכה להוביל את הדרך עם ממוצע נקודות ויכולת השפעה גבוהה, בעוד הפועל תל אביב וירושלים צמודות קרוב אחת לשנייה.",
   "highlights": {
     "top_pir": [
       {
-        "name": "אלייז'ה סטיוארט",
-        "team": "HEL",
-        "gp": 29,
-        "avg_points": 20.59,
-        "avg_pir": 20.48,
-        "pir": 594,
-        "efficiency": 497.0,
-        "ts_pct": 58.2
+        "name": "אוטיס פרייז'ר",
+        "team": "אליצור נתניה",
+        "gp": 31,
+        "avg_points": 17.74,
+        "avg_pir": 18.32,
+        "pir": 568,
+        "efficiency": 567.0,
+        "ts_pct": 60.9
       },
       {
-        "name": "אמין סטיבנס",
-        "team": "EKA",
-        "gp": 29,
-        "avg_points": 17.21,
-        "avg_pir": 20.03,
-        "pir": 581,
-        "efficiency": 557.0,
-        "ts_pct": 57.0
+        "name": "ג'ארד הארפר",
+        "team": "הפועל ירושלים",
+        "gp": 23,
+        "avg_points": 18.22,
+        "avg_pir": 21.74,
+        "pir": 500,
+        "efficiency": 437.0,
+        "ts_pct": 62.2
       },
       {
-        "name": "ראלי אולקינס",
-        "team": "INZ",
-        "gp": 29,
-        "avg_points": 15.97,
-        "avg_pir": 18.48,
-        "pir": 536,
-        "efficiency": 497.0,
-        "ts_pct": 53.7
+        "name": "קיילר אדוארדס",
+        "team": "הפועל העמק",
+        "gp": 25,
+        "avg_points": 18.88,
+        "avg_pir": 18.76,
+        "pir": 469,
+        "efficiency": 396.0,
+        "ts_pct": 55.8
       },
       {
-        "name": "ג'רום מיינסי",
-        "team": "INZ",
+        "name": "טייריס רדפורד",
+        "team": "מכבי רעננה",
         "gp": 30,
-        "avg_points": 13.1,
-        "avg_pir": 17.83,
-        "pir": 535,
-        "efficiency": 497.0,
-        "ts_pct": 66.5
+        "avg_points": 15.33,
+        "avg_pir": 14.57,
+        "pir": 437,
+        "efficiency": 420.0,
+        "ts_pct": 49.3
       },
       {
-        "name": "ג'קינן גאנט",
-        "team": "HBS",
-        "gp": 30,
-        "avg_points": 15.7,
-        "avg_pir": 15.2,
-        "pir": 456,
-        "efficiency": 481.0,
-        "ts_pct": 57.4
+        "name": "דזי רודריגז",
+        "team": "עירוני נס ציונה",
+        "gp": 25,
+        "avg_points": 15.04,
+        "avg_pir": 17.04,
+        "pir": 426,
+        "efficiency": 424.0,
+        "ts_pct": 60.7
       }
     ],
     "top_efficiency": [
       {
-        "name": "אמין סטיבנס",
-        "team": "EKA",
-        "gp": 29,
-        "avg_points": 17.21,
-        "avg_pir": 20.03,
-        "pir": 581,
-        "efficiency": 557.0,
-        "ts_pct": 57.0
+        "name": "אוטיס פרייז'ר",
+        "team": "אליצור נתניה",
+        "gp": 31,
+        "avg_points": 17.74,
+        "avg_pir": 18.32,
+        "pir": 568,
+        "efficiency": 567.0,
+        "ts_pct": 60.9
       },
       {
-        "name": "ראלי אולקינס",
-        "team": "INZ",
-        "gp": 29,
-        "avg_points": 15.97,
-        "avg_pir": 18.48,
-        "pir": 536,
-        "efficiency": 497.0,
-        "ts_pct": 53.7
+        "name": "ג'ארד הארפר",
+        "team": "הפועל ירושלים",
+        "gp": 23,
+        "avg_points": 18.22,
+        "avg_pir": 21.74,
+        "pir": 500,
+        "efficiency": 437.0,
+        "ts_pct": 62.2
       },
       {
-        "name": "ג'רום מיינסי",
-        "team": "INZ",
+        "name": "ספנסר וייס",
+        "team": "עירוני נס ציונה",
+        "gp": 29,
+        "avg_points": 8.97,
+        "avg_pir": 13.72,
+        "pir": 398,
+        "efficiency": 437.0,
+        "ts_pct": 51.7
+      },
+      {
+        "name": "דזי רודריגז",
+        "team": "עירוני נס ציונה",
+        "gp": 25,
+        "avg_points": 15.04,
+        "avg_pir": 17.04,
+        "pir": 426,
+        "efficiency": 424.0,
+        "ts_pct": 60.7
+      },
+      {
+        "name": "טייריס רדפורד",
+        "team": "מכבי רעננה",
         "gp": 30,
-        "avg_points": 13.1,
-        "avg_pir": 17.83,
-        "pir": 535,
-        "efficiency": 497.0,
-        "ts_pct": 66.5
-      },
-      {
-        "name": "אלייז'ה סטיוארט",
-        "team": "HEL",
-        "gp": 29,
-        "avg_points": 20.59,
-        "avg_pir": 20.48,
-        "pir": 594,
-        "efficiency": 497.0,
-        "ts_pct": 58.2
-      },
-      {
-        "name": "ג'קינן גאנט",
-        "team": "HBS",
-        "gp": 30,
-        "avg_points": 15.7,
-        "avg_pir": 15.2,
-        "pir": 456,
-        "efficiency": 481.0,
-        "ts_pct": 57.4
+        "avg_points": 15.33,
+        "avg_pir": 14.57,
+        "pir": 437,
+        "efficiency": 420.0,
+        "ts_pct": 49.3
       }
     ],
     "top_avg_pir": [
       {
-        "name": "ג'יילן הורד",
-        "team": "HTA",
-        "gp": 16,
-        "avg_points": 16.69,
-        "avg_pir": 20.5,
-        "pir": 328,
-        "efficiency": 299.0,
-        "ts_pct": 70.5
+        "name": "אדאמה סאנוגו",
+        "team": "הפועל חולון",
+        "gp": 12,
+        "avg_points": 17.58,
+        "avg_pir": 23.5,
+        "pir": 282,
+        "efficiency": 279.0,
+        "ts_pct": 65.9
+      },
+      {
+        "name": "צ'ינאנו אונואקו",
+        "team": "בני הרצליה",
+        "gp": 15,
+        "avg_points": 12.53,
+        "avg_pir": 23.33,
+        "pir": 350,
+        "efficiency": 317.0,
+        "ts_pct": 57.4
+      },
+      {
+        "name": "סי.ג'יי אלבי",
+        "team": "הפועל באר שבע/דימונה",
+        "gp": 17,
+        "avg_points": 18.12,
+        "avg_pir": 23.06,
+        "pir": 392,
+        "efficiency": 360.0,
+        "ts_pct": 63.2
+      },
+      {
+        "name": "ג'ארד הארפר",
+        "team": "הפועל ירושלים",
+        "gp": 23,
+        "avg_points": 18.22,
+        "avg_pir": 21.74,
+        "pir": 500,
+        "efficiency": 437.0,
+        "ts_pct": 62.2
       },
       {
         "name": "אלייז'ה סטיוארט",
-        "team": "HEL",
-        "gp": 29,
-        "avg_points": 20.59,
-        "avg_pir": 20.48,
-        "pir": 594,
-        "efficiency": 497.0,
-        "ts_pct": 58.2
-      },
-      {
-        "name": "אמין סטיבנס",
-        "team": "EKA",
-        "gp": 29,
-        "avg_points": 17.21,
-        "avg_pir": 20.03,
-        "pir": 581,
-        "efficiency": 557.0,
-        "ts_pct": 57.0
-      },
-      {
-        "name": "מרכוס בינגהאם",
-        "team": "HHF",
-        "gp": 15,
-        "avg_points": 14.27,
-        "avg_pir": 19.27,
-        "pir": 289,
-        "efficiency": 287.0,
-        "ts_pct": 58.6
-      },
-      {
-        "name": "מייק מקגורל",
-        "team": "HHF",
-        "gp": 15,
-        "avg_points": 19.53,
-        "avg_pir": 19.27,
-        "pir": 289,
-        "efficiency": 270.0,
-        "ts_pct": 55.4
+        "team": "בני הרצליה",
+        "gp": 17,
+        "avg_points": 20.18,
+        "avg_pir": 20.76,
+        "pir": 353,
+        "efficiency": 345.0,
+        "ts_pct": 61.0
       }
     ],
     "scoring_leaders": [
       {
         "name": "אלייז'ה סטיוארט",
-        "team": "HEL",
-        "gp": 29,
-        "avg_points": 20.59,
-        "avg_pir": 20.48,
-        "pir": 594,
-        "efficiency": 497.0,
-        "ts_pct": 58.2
-      },
-      {
-        "name": "מייק מקגורל",
-        "team": "HHF",
-        "gp": 15,
-        "avg_points": 19.53,
-        "avg_pir": 19.27,
-        "pir": 289,
-        "efficiency": 270.0,
-        "ts_pct": 55.4
-      },
-      {
-        "name": "ג'וואן ג'ונסון",
-        "team": "HEL",
+        "team": "בני הרצליה",
         "gp": 17,
-        "avg_points": 17.41,
-        "avg_pir": 17.41,
-        "pir": 296,
-        "efficiency": 292.0,
-        "ts_pct": 53.7
+        "avg_points": 20.18,
+        "avg_pir": 20.76,
+        "pir": 353,
+        "efficiency": 345.0,
+        "ts_pct": 61.0
       },
       {
-        "name": "ג'יימס בייטמון",
-        "team": "EKA",
-        "gp": 24,
-        "avg_points": 17.33,
-        "avg_pir": 17.58,
-        "pir": 422,
-        "efficiency": 370.0,
+        "name": "קיילר אדוארדס",
+        "team": "הפועל העמק",
+        "gp": 25,
+        "avg_points": 18.88,
+        "avg_pir": 18.76,
+        "pir": 469,
+        "efficiency": 396.0,
+        "ts_pct": 55.8
+      },
+      {
+        "name": "ג'בנטה מקוי",
+        "team": "אליצור נתניה",
+        "gp": 13,
+        "avg_points": 18.31,
+        "avg_pir": 14.77,
+        "pir": 192,
+        "efficiency": 186.0,
+        "ts_pct": 56.4
+      },
+      {
+        "name": "ג'ארד הארפר",
+        "team": "הפועל ירושלים",
+        "gp": 23,
+        "avg_points": 18.22,
+        "avg_pir": 21.74,
+        "pir": 500,
+        "efficiency": 437.0,
         "ts_pct": 62.2
       },
       {
-        "name": "אמין סטיבנס",
-        "team": "EKA",
-        "gp": 29,
-        "avg_points": 17.21,
-        "avg_pir": 20.03,
-        "pir": 581,
-        "efficiency": 557.0,
-        "ts_pct": 57.0
+        "name": "סי.ג'יי אלבי",
+        "team": "הפועל באר שבע/דימונה",
+        "gp": 17,
+        "avg_points": 18.12,
+        "avg_pir": 23.06,
+        "pir": 392,
+        "efficiency": 360.0,
+        "ts_pct": 63.2
       }
     ],
     "team_standings": [
       {
         "rank": 1,
         "team": "מכבי תל אביב",
-        "avg_points": 92.07,
-        "avg_pir": 113.34
+        "avg_points": 99.4,
+        "avg_pir": 125.5
       },
       {
         "rank": 2,
         "team": "הפועל תל אביב",
-        "avg_points": 91.83,
-        "avg_pir": 111.69
+        "avg_points": 90.7,
+        "avg_pir": 106.1
       },
       {
         "rank": 3,
-        "team": "מכבי עירוני רמת גן",
-        "avg_points": 83.69,
-        "avg_pir": 91.9
+        "team": "הפועל ירושלים",
+        "avg_points": 90.0,
+        "avg_pir": 106.1
       },
       {
         "rank": 4,
-        "team": "הפועל חיפה",
-        "avg_points": 82.7,
-        "avg_pir": 89.8
+        "team": "בני הרצליה",
+        "avg_points": 93.1,
+        "avg_pir": 109.0
       },
       {
         "rank": 5,
-        "team": "הפועל באר שבע/דימונה",
-        "avg_points": 82.7,
-        "avg_pir": 88.43
+        "team": "הפועל חולון",
+        "avg_points": 86.3,
+        "avg_pir": 94.7
       },
       {
         "rank": 6,
-        "team": "הפועל ירושלים",
-        "avg_points": 82.45,
-        "avg_pir": 90.07
+        "team": "הפועל העמק",
+        "avg_points": 82.7,
+        "avg_pir": 95.8
       },
       {
         "rank": 7,
-        "team": "אליצור קריית אתא",
-        "avg_points": 82.34,
-        "avg_pir": 89.93
+        "team": "מכבי ראשון לציון",
+        "avg_points": 81.2,
+        "avg_pir": 87.6
       },
       {
         "rank": 8,
-        "team": "הפועל גליל עליון",
-        "avg_points": 82.3,
-        "avg_pir": 88.13
+        "team": "הפועל באר שבע/דימונה",
+        "avg_points": 85.5,
+        "avg_pir": 89.9
       },
       {
         "rank": 9,
-        "team": "עירוני נס ציונה",
-        "avg_points": 82.17,
-        "avg_pir": 92.73
+        "team": "מכבי עירוני רמת גן",
+        "avg_points": 85.0,
+        "avg_pir": 91.5
       },
       {
         "rank": 10,
-        "team": "בני הרצליה",
-        "avg_points": 81.63,
-        "avg_pir": 91.37
+        "team": "עירוני קריית אתא",
+        "avg_points": 86.0,
+        "avg_pir": 88.2
       },
       {
         "rank": 11,
-        "team": "הפועל חולון",
-        "avg_points": 81.28,
-        "avg_pir": 91.38
+        "team": "עירוני נס ציונה",
+        "avg_points": 81.8,
+        "avg_pir": 92.3
       },
       {
         "rank": 12,
-        "team": "הפועל עפולה",
-        "avg_points": 81.03,
-        "avg_pir": 88.1
+        "team": "הפועל גליל עליון",
+        "avg_points": 76.2,
+        "avg_pir": 79.0
       },
       {
         "rank": 13,
-        "team": "הפועל אילת",
-        "avg_points": 77.77,
-        "avg_pir": 78.67
+        "team": "אליצור נתניה",
+        "avg_points": 82.7,
+        "avg_pir": 88.0
+      },
+      {
+        "rank": 14,
+        "team": "מכבי רעננה",
+        "avg_points": 81.8,
+        "avg_pir": 84.2
       }
     ]
   },
   "usage": {
-    "input_tokens": 1984,
-    "output_tokens": 184
+    "input_tokens": 2133,
+    "output_tokens": 220
   }
 }

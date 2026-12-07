@@ -9,9 +9,9 @@
 <meta property="og:site_name" content="PlusMinus IL">
 <meta property="og:title" content="PlusMinus IL | אנליטיקס כדורסל ישראלי">
 <meta property="og:description" content="PlusMinus.IL — סטטיסטיקות מתקדמות לליגת העל בכדורסל: שחקנים, קבוצות ומדדי יעילות לאורך העונות.">
-<meta property="og:url" content="https://d1bmim02dszrj9.cloudfront.net/">
-<meta property="og:image" content="https://d1bmim02dszrj9.cloudfront.net/og-image.png">
-<meta property="og:image:secure_url" content="https://d1bmim02dszrj9.cloudfront.net/og-image.png">
+<meta property="og:url" content="https://plusminus.cloud/">
+<meta property="og:image" content="https://plusminus.cloud/og-image.png">
+<meta property="og:image:secure_url" content="https://plusminus.cloud/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PlusMinus IL | אנליטיקס כדורסל ישראלי">
 <meta name="twitter:description" content="PlusMinus.IL — אנליטיקס כדורסל ישראלי לליגת העל.">
-<meta name="twitter:image" content="https://d1bmim02dszrj9.cloudfront.net/og-image.png">
+<meta name="twitter:image" content="https://plusminus.cloud/og-image.png">
 <script>
   (function () {
     try {
@@ -1525,7 +1525,7 @@
 // Shape: { default_season, seasons: { <season>: { teams, players, by_position, transfers, bad_split_count, player_count, playoffs } } }.
 let DATA;   // the active season's blob (RAW.seasons[state.season])
 let RAW;    // the whole data.json: { default_season, seasons: { <season>: blob } }
-let INSIGHTS; // optional ./insights.json — daily GenAI tactical summary (bball-genai-insights Lambda)
+let INSIGHTS; // optional ./insights.json — GenAI tactical summary (frozen 2026-12-07 snapshot of the retired bball-genai-insights Lambda)
 /* ---------------- i18n ---------------- */
 /* Only five real position slots. The source also carries hybrid codes
    (G, F, G-F, F-C); `posGroups` collapses each to one or two of the five,
@@ -6819,7 +6819,7 @@ async function boot() {
     populateSeasonSelect();
     normalizeSelection();
 
-    // Optional: the daily GenAI tactical summary (./insights.json, produced by the
+    // Optional: the GenAI tactical summary (./insights.json, last produced by the
     // bball-genai-insights Lambda). Best-effort — its absence never blocks boot.
     try {
       const ir = await fetch('./insights.json?v=' + Date.now(), { cache: 'no-store' });
@@ -7303,7 +7303,7 @@ glSyncChrome();
     const pirLeaders = [...pool].sort((a, b) => n0(b.avg_pir) - n0(a.avg_pir)).slice(0, 10).map(mapP);
 
     const season = DATA.season || (typeof state !== 'undefined' ? state.season : '');
-    // The daily GenAI summary. It is generated for one season only (INSIGHTS.season);
+    // The GenAI summary (frozen snapshot). It is generated for one season only (INSIGHTS.season);
     // expose it whenever it loaded, carrying its own season + a flag for whether that
     // matches what the user is currently viewing, so consumers can caveat instead of
     // silently dropping it.
@@ -7909,7 +7909,7 @@ glSyncChrome();
       'Be concise and quantitative. Use short Markdown (bold for names/metrics, lists, small tables). Always cite the concrete numbers you used.',
       'Reply in the language of the question. Use standard Israeli basketball terminology in Hebrew (eFG% = אחוז קליעה אפקטיבי, TS% = אחוז קליעה אמיתי, Four Factors = ארבעת הגורמים, PIR = מדד יעילות) and keep metric acronyms in Latin script.',
       'If the question cannot be answered from the snapshot, say what is missing.',
-      'If the snapshot carries an "auto_insights" object, it is a pre-generated editorial summary (Hebrew, refreshed daily) for the season in "auto_insights.season" — you may quote or build on its "summary_he" and "highlights", but still cross-check every number against the rest of the snapshot. When "auto_insights.matches_active_view" is false, say the summary refers to that other season.',
+      'If the snapshot carries an "auto_insights" object, it is a pre-generated editorial summary (Hebrew, generated once and no longer refreshed) for the season in "auto_insights.season" — you may quote or build on its "summary_he" and "highlights", but still cross-check every number against the rest of the snapshot. When "auto_insights.matches_active_view" is false, say the summary refers to that other season.',
       'Snapshot season: ' + (snap ? snap.season + ' / ' + snap.competition : 'unavailable') + '.',
     ].join(' ');
   }

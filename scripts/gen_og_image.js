@@ -105,7 +105,7 @@ const HTML = `<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-
       <span class="badge">Four Factors</span>
     </div>
   </div>
-  <div class="url">d1bmim02dszrj9.cloudfront.net</div>
+  <div class="url">plusminus.cloud</div>
 </body></html>`;
 
 (async () => {

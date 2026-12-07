@@ -110,9 +110,11 @@ TLS: `disable` for local Postgres, `require` for RDS.
 
 ### Deployment
 
-See [`DEPLOY.md`](DEPLOY.md) and [`infra/`](infra/) (Terraform). Target: RDS
-Postgres + the batch image on ECR + `dashboard.html`/`data.json` on S3 behind
-CloudFront.
+Live at **https://plusminus.cloud** on Cloudflare Pages (free plan): every push
+to `main` runs `scripts/build_site.sh` and publishes `site_dist/`. Until 2026-12 it
+ran on AWS (S3 + CloudFront, RDS, ECS Fargate, Lambda + Bedrock), all in
+Terraform under [`infra/`](infra/), kept as an archive. See [`DEPLOY.md`](DEPLOY.md)
+for the deploy and the "Cloud journey" from AWS to Cloudflare.
 
 ## Run
 
@@ -373,7 +375,9 @@ first two replaced by the leader grids, moves now shown in context (see
 | `scripts/qa_audit_agent.js` | One-command quality gate — math invariants + metadata + team-metrics integrity + Playwright visual/RTL sweep (8 viewports); Markdown report, exit 0 iff all green. `--skip-visual`, `--json` |
 | `scripts/scrape_player_details.py` | Backfill missing jersey numbers into `data.json` from `team.asp` roster widgets (cache-shared with `scrape_league.py`); also normalises `name_he` nickname quoting (`"…"` → `״…״`) and the `jersey: 0` sentinel. Does not fabricate — the league source lacks a number for ~25 % of stat-only appearances |
 | `Dockerfile` · `docker-compose.yml` · `docker-entrypoint.sh` | Batch image (`migrate`/`ingest`/`export`/`test`) + local stack |
-| `infra/` · `DEPLOY.md` · `.github/workflows/` | Terraform for AWS, deploy runbook, CI |
+| `scripts/build_site.sh` · `cloudflare/_headers` | Cloudflare Pages build (copies only the served files to `site_dist/`) + cache headers |
+| `DEPLOY.md` · `.github/workflows/ci.yml` | Deploy runbook + cloud journey, CI |
+| `infra/` · `lambda/` | Archived AWS build (Terraform, GenAI Lambda), decommissioned 2026-12 |
 | `data/hebrew_names.json` | Team/player Hebrew names sourced from basket.co.il, merged in by `export_dashboard_data.py` |
 | `data/shooting_stat_investigation.md` | Investigation + fix for the MTA/Isaiah Miles FGM-FGA bug and the `Player_Stats` vs `Team_Stats` scope mismatch — see "Known, corrected data-quality issue" above |
 | `data/playoffs_data.json` | Raw playoff team/player totals sourced from basket.co.il, merged into `Team_Stats_Playoffs`/`Player_Stats_Playoffs` |

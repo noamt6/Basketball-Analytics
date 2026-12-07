@@ -1,0 +1,35 @@
+# Cloudflare Pages response headers (copied into site_dist/ by scripts/build_site.sh).
+# Same caching policy the old S3 upload set (infra/legacy/publish_site.sh).
+# Every rule that matches a path applies, and a header set by two rules is
+# joined with a comma, so the Cache-Control rules below must never overlap.
+#
+#   entry points (/, dashboard, data.json, insights.json, seasons.json)  5 min
+#   games/<season>/index.json, player_logs.json                          1 hour
+#   games/<season>/g/<id>.json                                           30 days
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/
+  Cache-Control: public, max-age=300
+/index.html
+  Cache-Control: public, max-age=300
+/dashboard
+  Cache-Control: public, max-age=300
+/dashboard.html
+  Cache-Control: public, max-age=300
+/data.json
+  Cache-Control: public, max-age=300
+/insights.json
+  Cache-Control: public, max-age=300
+/games/seasons.json
+  Cache-Control: public, max-age=300
+
+/games/:season/index.json
+  Cache-Control: public, max-age=3600
+/games/:season/player_logs.json
+  Cache-Control: public, max-age=3600
+
+/games/:season/g/*
+  Cache-Control: public, max-age=2592000

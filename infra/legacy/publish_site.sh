@@ -18,7 +18,7 @@ set -euo pipefail
 # Git Bash on Windows rewrites "/dashboard.html"-style args into Windows paths,
 # which CloudFront rejects as invalid invalidation paths. No-op elsewhere.
 export MSYS_NO_PATHCONV=1
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 
 : "${SITE_BUCKET:?set SITE_BUCKET}"
 : "${CLOUDFRONT_DISTRIBUTION_ID:?set CLOUDFRONT_DISTRIBUTION_ID}"
