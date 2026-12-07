@@ -1,10 +1,14 @@
 // Cloudflare Workers static-assets deployment of the dashboard (free plan).
-// Workers Builds runs:  build  bash scripts/build_site.sh   ->  deploy  npx wrangler deploy
+// `wrangler deploy` first runs build.command (scripts/build_site.sh -> site_dist/), so the
+// dashboard's Build command field can stay empty: the deploy command alone is enough.
 // No Worker script: every request is served straight from site_dist/ (incl. its _headers file).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "basketball-analytics",
   "compatibility_date": "2026-12-01",
+  "build": {
+    "command": "bash scripts/build_site.sh"
+  },
   "assets": {
     "directory": "./site_dist"
   }
