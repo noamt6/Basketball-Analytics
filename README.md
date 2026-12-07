@@ -110,8 +110,9 @@ TLS: `disable` for local Postgres, `require` for RDS.
 
 ### Deployment
 
-Live at **https://plusminus.cloud** on Cloudflare Pages (free plan): every push
-to `main` runs `scripts/build_site.sh` and publishes `site_dist/`. Until 2026-12 it
+Live at **https://plusminus.cloud** on Cloudflare (Workers static assets, free
+plan, `wrangler.jsonc`): every push to `main` runs `scripts/build_site.sh` and
+publishes `site_dist/`. Until 2026-12 it
 ran on AWS (S3 + CloudFront, RDS, ECS Fargate, Lambda + Bedrock), all in
 Terraform under [`infra/`](infra/), kept as an archive. See [`DEPLOY.md`](DEPLOY.md)
 for the deploy and the "Cloud journey" from AWS to Cloudflare.
@@ -375,7 +376,7 @@ first two replaced by the leader grids, moves now shown in context (see
 | `scripts/qa_audit_agent.js` | One-command quality gate — math invariants + metadata + team-metrics integrity + Playwright visual/RTL sweep (8 viewports); Markdown report, exit 0 iff all green. `--skip-visual`, `--json` |
 | `scripts/scrape_player_details.py` | Backfill missing jersey numbers into `data.json` from `team.asp` roster widgets (cache-shared with `scrape_league.py`); also normalises `name_he` nickname quoting (`"…"` → `״…״`) and the `jersey: 0` sentinel. Does not fabricate — the league source lacks a number for ~25 % of stat-only appearances |
 | `Dockerfile` · `docker-compose.yml` · `docker-entrypoint.sh` | Batch image (`migrate`/`ingest`/`export`/`test`) + local stack |
-| `scripts/build_site.sh` · `cloudflare/_headers` | Cloudflare Pages build (copies only the served files to `site_dist/`) + cache headers |
+| `scripts/build_site.sh` · `cloudflare/_headers` | Cloudflare build (copies only the served files to `site_dist/`) + cache headers; `wrangler.jsonc` points the Worker at it |
 | `DEPLOY.md` · `.github/workflows/ci.yml` | Deploy runbook + cloud journey, CI |
 | `infra/` · `lambda/` | Archived AWS build (Terraform, GenAI Lambda), decommissioned 2026-12 |
 | `data/hebrew_names.json` | Team/player Hebrew names sourced from basket.co.il, merged in by `export_dashboard_data.py` |

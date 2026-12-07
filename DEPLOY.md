@@ -1,26 +1,30 @@
 # Deployment
 
-**Live:** https://plusminus.cloud on **Cloudflare Pages** (free plan). The dashboard is fully static:
+**Live:** https://plusminus.cloud on **Cloudflare** (Workers static assets, free plan). The dashboard is fully static:
 `dashboard.html` + `data.json` + `games/` + `insights.json`, so there is no server and no database at
 runtime. Every push to `main` redeploys it.
 
 ```
-GitHub (main) ──push──► Cloudflare Pages build: bash scripts/build_site.sh ──► site_dist/ ──► CDN ──► viewers
+GitHub (main) ──push──► Workers Build: bash scripts/build_site.sh ──► site_dist/ ──► wrangler deploy ──► CDN ──► viewers
 ```
 
 ## How a deploy works
 
-* Cloudflare Pages project connected to `noamt6/Basketball-Analytics`, production branch `main`.
+* A Cloudflare **Worker with static assets** (`basketball-analytics`, config in [`wrangler.jsonc`](wrangler.jsonc):
+  no script, every request is served from `site_dist/`), connected through Workers Builds to
+  `noamt6/Basketball-Analytics`, branch `main`. (Cloudflare's dashboard now creates Git-connected sites as
+  Workers; it is the same free static hosting as Pages.)
   * Build command: `bash scripts/build_site.sh`
-  * Output directory: `site_dist`
-  * Env var: `SKIP_DEPENDENCY_INSTALL=1` (the build only copies files; no pip/npm install)
-  * Custom domains: `plusminus.cloud`, `www.plusminus.cloud` (DNS on Cloudflare; registrar Porkbun).
+  * Deploy command: `npx wrangler deploy`
+  * Build variable: `SKIP_DEPENDENCY_INSTALL=1` (the build only copies files; no pip install)
+  * Custom domains (Worker → Settings → Domains & Routes): `plusminus.cloud`, `www.plusminus.cloud`
+    (DNS on Cloudflare; registrar Porkbun).
 * `scripts/build_site.sh` copies **only** the served files into `site_dist/` (so `data/`, `infra/`,
   `scripts/` are never published), adds `dashboard.html` again as `index.html` (so `/` works without a
   rewrite), checks every `games/` file arrived and the free-plan limits (20,000 files, 25 MiB each).
 * [`cloudflare/_headers`](cloudflare/_headers) sets Cache-Control: 5 min for the entry points, 1 h for
   `games/<season>/index.json` + `player_logs.json`, 30 days for `games/<season>/g/<id>.json`. Pages joins a
-  header set by two matching rules, so the rules must not overlap.
+  header set by two matching rules, so the rules must not overlap (same `_headers` syntax as Pages).
 * Refreshing data is unchanged: rebuild `data.json` / `games/` locally (see CLAUDE.md), commit, push.
 
 Check after a deploy:
@@ -73,7 +77,7 @@ data/*.xlsx ──► ingest (ECS Fargate task, image in ECR) ──► RDS Post
   Cost fell to ≈ **$0.9/month** (Route 53 zone, snapshot, ECR).
 * **Oct 2026:** serverless GenAI: a daily Lambda (ARM64) that reads `data.json`, asks Amazon Bedrock for a
   Hebrew tactical summary and writes `insights.json` back to S3.
-* **Dec 2026:** the free-plan period ended. Hosting moved to **Cloudflare Pages** (free, no card), DNS moved
+* **Dec 2026:** the free-plan period ended. Hosting moved to **Cloudflare** (Workers static assets, free, no card), DNS moved
   to Cloudflare, the site opened to all countries, and the AWS account was closed. The GenAI summary is
   frozen at its last run (2026-12-07). Cost: **$0/month**.
 

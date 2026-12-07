@@ -1,4 +1,4 @@
-# Cloudflare Pages response headers (copied into site_dist/ by scripts/build_site.sh).
+# Cloudflare static-assets response headers (copied into site_dist/ by scripts/build_site.sh).
 # Same caching policy the old S3 upload set (infra/legacy/publish_site.sh).
 # Every rule that matches a path applies, and a header set by two rules is
 # joined with a comma, so the Cache-Control rules below must never overlap.
