@@ -2609,7 +2609,8 @@ if (!savedSeason) { try { savedSeason = localStorage.getItem('sls-season'); } ca
 const state = {
   // teamId / playerId are seeded from DATA in boot() via normalizeSelection()
   // once ./data.json has loaded.
-  tab: lsGet('sls-tab', 'overview'), teamId: null, playerId: null, season: null,
+  // A fresh visit always opens on the Home tab (the last tab is no longer restored).
+  tab: 'overview', teamId: null, playerId: null, season: null,
   lang: savedLang, competition: savedCompetition,
   leagueSortKey: null, leagueSortDir: null, leagueQuery: '', standSortKey: null, standSortDir: null,
   rosterSortKey: null, rosterSortDir: null, rosterQuery: '',
@@ -2891,7 +2892,6 @@ function resetPlayersUI() {
 
 function goTab(tab) {
   state.tab = tab;
-  lsSet('sls-tab', tab);
   if (tab === 'player') { state.playerView = 'list'; resetPlayersUI(); }  // nav to the Player tab lands on a fresh full list
   if (tab === 'team') resetRosterUI();
   if (tab === 'league') resetLeagueUI();
