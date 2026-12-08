@@ -167,7 +167,7 @@ def load_transfers(xls: pd.ExcelFile) -> pd.DataFrame:
     """
     Players who played for two teams in the same season. Optional sheet —
     only present once someone has actually gone looking for mid-season
-    trades (see README "Data coverage"); returns an empty frame if absent.
+    trades (see DEV_NOTES.md "The original 2023-24 workbook"); returns an empty frame if absent.
     """
     if "Transfers" not in xls.sheet_names:
         return pd.DataFrame(columns=[
