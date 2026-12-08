@@ -76,7 +76,9 @@ Then open http://localhost:8000.
 
 ## How it was made
 
-Built with the help of [Claude Code](https://claude.com/claude-code).
+I built this project working with [Claude Code](https://claude.com/claude-code) as an AI coding
+agent: I planned the features, broke the work into tasks, reviewed the results against the
+league's own numbers and set up the data checks and tests that keep it correct.
 
 ## More
 
