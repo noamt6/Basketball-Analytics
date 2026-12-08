@@ -1,12 +1,47 @@
-# Basketball Analytics — Phase 1
+# PlusMinus IL · פלוס מינוס
 
-Ingests Israeli Basketball Super League season stats (`data/Basketball_Analytics.xlsx`)
-into PostgreSQL and computes traditional + advanced metrics (TS%, eFG%,
-AST/TOV, Per-36, efficiency index). `data/VIEWS.xlsx` and
-`notebooks/Basketball Analytics.ipynb` are the original EDA/reference —
-`test_analytics.py`'s output should match them for Maccabi Tel Aviv.
+**Live: https://plusminus.cloud**
 
-### Data coverage
+Advanced analytics for the Israeli Basketball Super League (Winner League): 10 seasons
+(2016-17 to 2025-26), regular season and playoffs, ~1,200 players and 2,200+ player-seasons,
+in a bilingual Hebrew/English (RTL) dashboard.
+
+**What's in it**
+- **League, team and player views:** standings, leaders, rosters, per-game box scores and game logs.
+- **Advanced metrics:** TS%, eFG%, AST/TOV, Per-36, PIR, Four Factors, efficiency index (`metrics.py`).
+- **Player card:** 9-axis percentile skill radar, head-to-head compare, half-court shot map,
+  archetype card, cross-season trend.
+- **Quality gates:** data-quality checks on the source data, a math/metadata audit of `data.json`,
+  and 220+ Playwright layout checks across phone-to-desktop widths in both languages.
+
+## How it works
+
+```
+basket.co.il ──scrape──► data/*.xlsx ──ingest.py──► PostgreSQL ──export_dashboard_data.py──► data.json ─┐
+             └─scrape_games.py──► games/ (box scores, game logs) ────────────────────────────────────────┤
+                                                                                                         ▼
+        GitHub (main) ──push──► Cloudflare build (scripts/build_site.sh) ──► static site on plusminus.cloud
+```
+
+- **Data pipeline (Python, run locally):** scrape the official league site, load each season into
+  PostgreSQL, compute metrics, export one `data.json`.
+- **Dashboard:** a single static `dashboard.html` (vanilla JS, hand-made SVG charts, no framework)
+  that loads `data.json` and the `games/` files at runtime. No server and no database in production.
+- **Hosting:** Cloudflare (Workers static assets, free plan). Every push to `main` redeploys the site.
+
+**Cloud history.** From Aug to Dec 2026 the platform ran on **AWS**, defined in Terraform:
+S3 + CloudFront, RDS PostgreSQL, ECS Fargate batch jobs, and a daily Lambda + Amazon Bedrock job that
+wrote an AI summary of the league. RDS was retired first to cut idle cost; when the AWS free plan
+ended, hosting moved to Cloudflare at $0/month and the AWS account was closed. The Terraform
+(`infra/`) and the Lambda (`lambda/`) stay in the repo as an archive. Details, costs per stage and
+diagrams: [`DEPLOY.md`](DEPLOY.md) → "Cloud journey".
+
+## Data notes
+
+The sections below document how the original 2023-24 source workbook was built and corrected.
+Later seasons come from the scraped `data/Basketball_Analytics_<season>.xlsx` files.
+
+### The original 2023-24 workbook
 
 `data/Basketball_Analytics.xlsx` originally shipped with real, full data for
 **Maccabi Tel Aviv only** (14 players) plus season totals for all 13 teams.
@@ -100,22 +135,20 @@ docker run --name bball-pg -e POSTGRES_PASSWORD=postgres -p 5432:5432 -d postgre
 or the bundled compose stack (`docker compose up -d db`, then
 `docker compose run --rm app <migrate|ingest|test|export>`).
 
-### Credentials: `.env` vs AWS Secrets Manager
+### Credentials
 
-`db_client.py` reads the `DB_*` vars from `.env` by default. When
-`DB_SECRET_ARN` (or `DB_SECRET_NAME`) is set it instead pulls
-`{host,port,dbname,username,password}` from AWS Secrets Manager and ignores the
-`DB_*` vars — that's the cloud path. `DB_SSLMODE` (default `prefer`) controls
-TLS: `disable` for local Postgres, `require` for RDS.
+`db_client.py` reads the `DB_*` vars from `.env`. `DB_SSLMODE` (default
+`prefer`) controls TLS: `disable` for local Postgres. (It can also read them
+from AWS Secrets Manager when `DB_SECRET_ARN` / `DB_SECRET_NAME` is set: that
+was the path for the archived AWS RDS setup.)
 
 ### Deployment
 
-Live at **https://plusminus.cloud** on Cloudflare (Workers static assets, free
-plan, `wrangler.jsonc`): every push to `main` runs `scripts/build_site.sh` and
-publishes `site_dist/`. Until 2026-12 it
-ran on AWS (S3 + CloudFront, RDS, ECS Fargate, Lambda + Bedrock), all in
-Terraform under [`infra/`](infra/), kept as an archive. See [`DEPLOY.md`](DEPLOY.md)
-for the deploy and the "Cloud journey" from AWS to Cloudflare.
+Push to `main` and Cloudflare rebuilds the site (`wrangler.jsonc` runs
+`scripts/build_site.sh`, which copies only the served files into `site_dist/`).
+Preview exactly what gets published with
+`bash scripts/build_site.sh && python -m http.server -d site_dist 8000`.
+Full steps and the AWS history: [`DEPLOY.md`](DEPLOY.md).
 
 ## Run
 
@@ -149,7 +182,7 @@ toggle (top right, next to the language switch) — same `competition` split as
 the database (see below). Both choices are remembered per-browser
 (`localStorage`). `data.json` is season-keyed
 (`{default_season, seasons:{…}}`) so more seasons can be added without touching
-the loader; the in-page season selector is not built yet.
+the loader; the season selector in the top bar switches between them.
 
 It's also responsive down to phone widths (~360px+): the topbar reflows to
 3 rows, hero type scales with `clamp()`, and the League/Roster tables fall
@@ -365,7 +398,7 @@ first two replaced by the leader grids, moves now shown in context (see
 | File | Purpose |
 |---|---|
 | `schema.sql` | Table definitions: `teams`, `players`, `player_id_map`, `roster` (season-keyed), `team_season_stats`, `player_season_stats`, `player_transfers` |
-| `db_client.py` | SQLAlchemy engine/session from `.env` or AWS Secrets Manager, TLS opts, `init_db()` |
+| `db_client.py` | SQLAlchemy engine/session from `.env` (or, archived path, AWS Secrets Manager), TLS opts, `init_db()` |
 | `ingest.py` | Loads a season workbook (`--workbook`/`$WORKBOOK`) into Postgres |
 | `metrics.py` | Shooting %, TS%, eFG%, AST/TOV, Per-36, efficiency index, grouped views |
 | `test_analytics.py` | Queries + prints leaderboards for manual verification against `data/VIEWS.xlsx` |
@@ -375,7 +408,7 @@ first two replaced by the leader grids, moves now shown in context (see
 | `scripts/reset_db.py` | Drop all tables so `schema.sql` re-applies (no migration tool) |
 | `scripts/qa_audit_agent.js` | One-command quality gate — math invariants + metadata + team-metrics integrity + Playwright visual/RTL sweep (8 viewports); Markdown report, exit 0 iff all green. `--skip-visual`, `--json` |
 | `scripts/scrape_player_details.py` | Backfill missing jersey numbers into `data.json` from `team.asp` roster widgets (cache-shared with `scrape_league.py`); also normalises `name_he` nickname quoting (`"…"` → `״…״`) and the `jersey: 0` sentinel. Does not fabricate — the league source lacks a number for ~25 % of stat-only appearances |
-| `Dockerfile` · `docker-compose.yml` · `docker-entrypoint.sh` | Batch image (`migrate`/`ingest`/`export`/`test`) + local stack |
+| `Dockerfile` · `docker-compose.yml` · `docker-entrypoint.sh` | Batch image (`migrate`/`ingest`/`export`/`test`; ran on ECS Fargate in the AWS era) + local Postgres stack |
 | `scripts/build_site.sh` · `cloudflare/_headers` | Cloudflare build (copies only the served files to `site_dist/`) + cache headers; `wrangler.jsonc` points the Worker at it |
 | `DEPLOY.md` · `.github/workflows/ci.yml` | Deploy runbook + cloud journey, CI |
 | `infra/` · `lambda/` | Archived AWS build (Terraform, GenAI Lambda), decommissioned 2026-12 |
