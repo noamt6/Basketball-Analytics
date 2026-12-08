@@ -4,7 +4,7 @@ Advanced stats for the Israeli Basketball Super League.
 
 **Live site: https://plusminus.cloud**
 
-![Home page](screenshots/home.png)
+[![Home page](screenshots/home.png)](https://plusminus.cloud)
 
 The official league site (basket.co.il) publishes box scores and season totals, but not much beyond
 that. PlusMinus IL takes 10 seasons of that data (2016-17 to 2025-26, regular season and playoffs)
@@ -14,7 +14,7 @@ and turns it into a Hebrew/English dashboard with deeper stats:
 - shooting efficiency (TS%, eFG%), per-36 numbers, PIR, Four Factors
 - a player card with a percentile skill radar, a head-to-head compare and a shot map by zone
 
-![Player card: skill radar](screenshots/player.png)
+[![Player card: skill radar](screenshots/player.png)](https://plusminus.cloud)
 
 ## How it works
 
