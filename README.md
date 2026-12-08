@@ -76,9 +76,7 @@ Then open http://localhost:8000.
 
 ## How it was made
 
-I built this project with [Claude Code](https://claude.com/claude-code), an AI coding agent. I
-decided what to build, chose the data sources and the stats, and made the design and cost
-decisions. Claude Code wrote most of the code.
+Built with the help of [Claude Code](https://claude.com/claude-code).
 
 ## More
 
